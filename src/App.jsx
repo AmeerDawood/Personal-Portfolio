@@ -241,6 +241,145 @@ function Projects() {
   );
 }
 
+const workSteps = [
+  {
+    number: "01",
+    title: "Discover",
+    description:
+      "Understanding the problem, requirements and goals before starting development.",
+  },
+  {
+    number: "02",
+    title: "Plan",
+    description:
+      "Defining the solution, selecting suitable technologies and structuring the workflow.",
+  },
+  {
+    number: "03",
+    title: "Develop",
+    description:
+      "Building the solution through clean code, thoughtful implementation and iteration.",
+  },
+  {
+    number: "04",
+    title: "Deliver",
+    description:
+      "Testing the solution, refining the details and preparing it for delivery.",
+  },
+];
+
+function WorkingProcess() {
+  return (
+    <section className="process-section" id="process">
+      <div className="process-header">
+        <span className="section-label">HOW I WORK</span>
+        <h2>
+          From Concept
+          <br />
+          <span>To Creation.</span>
+        </h2>
+        <p>
+          A structured approach to turning ideas and requirements into practical
+          digital solutions.
+        </p>
+      </div>
+
+      <div className="process-grid">
+        {workSteps.map((step) => (
+          <article className="process-card" key={step.number}>
+            <span className="process-number">{step.number}</span>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+
+function ProjectDiscussion() {
+  return (
+    <section className="discussion-section" id="contact">
+      <div className="discussion-content">
+        <span className="discussion-label">HAVE A PROJECT IN MIND?</span>
+
+        <h2>
+          LET'S CREATE
+          <br />
+          SOMETHING
+          <br />
+          GREAT<span>.</span>
+        </h2>
+
+        <p>
+          Have an idea, a challenge or an exciting project?
+          Let's discuss how we can bring it to life.
+        </p>
+
+        <a href="mailto:your-email@example.com" className="discussion-cta">
+          LET'S TALK
+          <span>↗</span>
+        </a>
+      </div>
+
+      <div className="discussion-footer">
+        <span>AMEER DAWOOD</span>
+        <span>OPEN TO OPPORTUNITIES & COLLABORATIONS</span>
+      </div>
+    </section>
+  );
+}
+
+
+function FinalSection() {
+  return (
+    <footer className="final-section" id="footer">
+      <div className="final-top">
+        <span className="final-label">THANK YOU FOR VISITING</span>
+        <span className="final-index">AMEER DAWOOD / PORTFOLIO 2026</span>
+      </div>
+
+      <div className="final-main">
+        <h2>
+          LET'S BUILD
+          <br />
+          WHAT'S NEXT<span>.</span>
+        </h2>
+
+        <div className="final-visual">
+          <div className="final-visual-glow"></div>
+          <div className="final-visual-object">
+            <span>AD</span>
+          </div>
+          <span className="final-visual-caption">
+            SOFTWARE • AI • DATA
+          </span>
+        </div>
+      </div>
+
+      <div className="final-links">
+        <a href="https://github.com/AmeerDawood" target="_blank" rel="noreferrer">
+          GITHUB ↗
+        </a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+          LINKEDIN ↗
+        </a>
+        <a href="mailto:your-email@example.com">
+          EMAIL ↗
+        </a>
+      </div>
+
+      <div className="final-bottom">
+        <span>AMEER DAWOOD © 2026</span>
+        <a href="#home">BACK TO TOP ↑</a>
+        <span>DESIGNED & DEVELOPED WITH PURPOSE.</span>
+      </div>
+    </footer>
+  );
+}
+
+
 function App() {
   const [darkMode, setDarkMode] = useState(false);
 
@@ -276,6 +415,9 @@ function App() {
       <Hero darkMode={darkMode} toggleTheme={toggleTheme} />
       <Services />
       <Projects />
+      <WorkingProcess />
+      <ProjectDiscussion />
+      <FinalSection />
     </main>
   );
 }
