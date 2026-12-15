@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { Sun, Moon, ArrowDown, ArrowUpRight } from "lucide-react";
+import DragonScene from "./components/Dragon";
 import "./App.css";
 
 function Navbar({ darkMode, toggleTheme }) {
@@ -297,7 +298,6 @@ function WorkingProcess() {
   );
 }
 
-
 function ProjectDiscussion() {
   return (
     <section className="discussion-section" id="contact">
@@ -313,8 +313,8 @@ function ProjectDiscussion() {
         </h2>
 
         <p>
-          Have an idea, a challenge or an exciting project?
-          Let's discuss how we can bring it to life.
+          Have an idea, a challenge or an exciting project? Let's discuss how we
+          can bring it to life.
         </p>
 
         <a href="mailto:your-email@example.com" className="discussion-cta">
@@ -330,7 +330,6 @@ function ProjectDiscussion() {
     </section>
   );
 }
-
 
 function FinalSection() {
   return (
@@ -348,26 +347,23 @@ function FinalSection() {
         </h2>
 
         <div className="final-visual">
-          <div className="final-visual-glow"></div>
-          <div className="final-visual-object">
-            <span>AD</span>
-          </div>
-          <span className="final-visual-caption">
-            SOFTWARE • AI • DATA
-          </span>
+          <DragonScene />
+          <span className="final-visual-caption">SOFTWARE • AI • DATA</span>
         </div>
       </div>
 
       <div className="final-links">
-        <a href="https://github.com/AmeerDawood" target="_blank" rel="noreferrer">
+        <a
+          href="https://github.com/AmeerDawood"
+          target="_blank"
+          rel="noreferrer"
+        >
           GITHUB ↗
         </a>
         <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
           LINKEDIN ↗
         </a>
-        <a href="mailto:your-email@example.com">
-          EMAIL ↗
-        </a>
+        <a href="mailto:your-email@example.com">EMAIL ↗</a>
       </div>
 
       <div className="final-bottom">
@@ -378,7 +374,6 @@ function FinalSection() {
     </footer>
   );
 }
-
 
 function App() {
   const [darkMode, setDarkMode] = useState(false);
