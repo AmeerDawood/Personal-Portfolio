@@ -65,7 +65,7 @@
 }
 
 .hero-title span {
-  color: var(--color-red);
+  color: var(--color-accent);
 }
 
 .hero-bottom {
@@ -180,7 +180,7 @@
 }
 
 .hero-section.dark-mode .hero-title span {
-  color: var(--color-red);
+  color: var(--color-accent);
 }
 
 .hero-section.dark-mode .hero-bottom {
@@ -238,7 +238,7 @@
 }
 
 .services-cta:hover {
-  background: var(--color-red);
+  background: var(--color-accent);
   color: #ffffff;
   transform: translateY(-3px);
 }
@@ -410,7 +410,7 @@
 }
 
 .portfolio.theme-dark .services-cta:hover {
-  background: var(--color-red);
+  background: var(--color-accent);
   color: #ffffff;
 }
 
@@ -451,7 +451,7 @@
 }
 
 .projects-header h2 span {
-  color: var(--color-red);
+  color: var(--color-accent);
 }
 
 .projects-header > p {
@@ -526,7 +526,7 @@
 }
 
 .project-visual-title span {
-  color: var(--color-red);
+  color: var(--color-accent);
 }
 
 .project-visual-caption {
@@ -589,8 +589,8 @@
 }
 
 .project-technologies span:hover {
-  background: var(--color-red);
-  border-color: var(--color-red);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
   color: #ffffff;
 }
 
@@ -782,13 +782,13 @@
 
 .process-card:hover {
   transform: translateY(-8px);
-  border-color: #f3332d;
+  border-color: var(--color-accent);
 }
 
 .process-number {
   font-family: var(--font-heading);
   font-size: 18px;
-  color: #f3332d;
+  color: var(--color-accent);
 }
 
 .process-card h3 {
@@ -824,7 +824,7 @@
 .discussion-section {
   min-height: 650px;
   padding: 110px 7% 30px;
-  background: #f3332d;
+  background: var(--color-accent);
   color: #ffffff;
 }
 
@@ -939,7 +939,7 @@
 }
 
 .final-main h2 span {
-  color: #e85b52;
+  color: var(--color-accent-soft);
 }
 
 .final-visual {
@@ -968,7 +968,7 @@
 }
 
 .final-links a:hover {
-  color: #e85b52;
+  color: var(--color-accent-soft);
 }
 
 .final-bottom {
@@ -985,7 +985,7 @@
 }
 
 .final-bottom a:hover {
-  color: #e85b52;
+  color: var(--color-accent-soft);
 }
 
 @media (max-width: 768px) {
@@ -1011,8 +1011,31 @@
   position: relative;
   width: 100%;
   height: 520px;
-  overflow: hidden;
   background: transparent;
+}
+
+/* Larger than the layout box, so flames have room; never blocks clicks. */
+.dragon-stage {
+  position: absolute;
+  pointer-events: none;
+}
+
+.dragon-hit {
+  position: absolute;
+  top: 4%;
+  bottom: 4%;
+  left: 50%;
+  width: min(260px, 80%);
+  transform: translateX(-50%);
+  padding: 0;
+  border: 0;
+  border-radius: 40%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dragon-hit:focus-visible {
+  outline: 1px solid var(--color-accent-soft);
 }
 
 .dragon-scene canvas {
@@ -1024,6 +1047,48 @@
 @media (max-width: 768px) {
   .dragon-scene {
     height: 380px;
+  }
+}
+
+.dragon-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  color: #999999;
+  font-size: 9px;
+  letter-spacing: 2px;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.dragon-status.is-hidden {
+  opacity: 0;
+}
+
+.dragon-status-track {
+  width: 120px;
+  height: 1px;
+  overflow: hidden;
+  background: #303030;
+}
+
+.dragon-status-track span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent-soft);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dragon-status,
+  .dragon-status-track span {
+    transition: none;
   }
 }
 
@@ -1040,7 +1105,7 @@
 }
 
 .nav-brand span {
-  color: var(--color-red);
+  color: var(--color-accent);
 }
 
 @media (max-width: 768px) {
@@ -1079,7 +1144,7 @@
 }
 
 .theme-switch.active {
-  background: var(--color-red);
+  background: var(--color-accent);
 }
 
 .theme-switch-knob {
@@ -1099,7 +1164,7 @@
 }
 
 .hero-section.dark-mode .nav-brand span {
-  color: var(--color-red);
+  color: var(--color-accent);
 }
 
 @media (max-width: 480px) {
@@ -1176,4 +1241,12 @@
   .services-intro {
     top: auto !important;
   }
+}
+
+/* On dark surfaces the accent switches to its lighter shade. */
+.project-visual-title span,
+.hero-section.dark-mode .hero-title span,
+.hero-section.dark-mode .nav-brand span,
+.portfolio.theme-dark .projects-header h2 span {
+  color: var(--color-accent-soft);
 }

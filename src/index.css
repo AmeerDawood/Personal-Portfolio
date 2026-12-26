@@ -7,7 +7,8 @@
 
   --color-light: #f6f6f6;
   --color-dark: #0b0b0b;
-  --color-red: #f3332d;
+  --color-accent: #6e1423;
+  --color-accent-soft: #d9697a; /* for dark backgrounds */
   --color-white: #ffffff;
   --color-black: #080808;
   --color-muted: #777777;
@@ -77,7 +78,7 @@ img {
 }
 
 ::selection {
-  background: var(--color-red);
+  background: var(--color-accent);
   color: var(--color-white);
 }
 
