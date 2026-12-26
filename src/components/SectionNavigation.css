@@ -1,0 +1,52 @@
+/* Minimal, transparent arrow fixed at the bottom-right on non-hero sections. */
+.fixed-section-navigation {
+  position: fixed !important;
+  right: 26px;
+  bottom: 26px;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.fixed-section-nav-arrow {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  color: #fff;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  pointer-events: auto;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.fixed-section-nav-arrow:hover {
+  color: #fff;
+  background: transparent;
+  border: 0;
+  opacity: 0.72;
+  transform: translateY(3px);
+}
+
+.fixed-section-nav-arrow:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .fixed-section-navigation { right: 14px; bottom: 14px; }
+  .fixed-section-nav-arrow { width: 40px; height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fixed-section-nav-arrow { transition: none; }
+}
